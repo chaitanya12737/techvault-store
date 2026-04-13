@@ -1,0 +1,23 @@
+{
+  "overview": "A high-end professional electronics e-commerce store with modern minimalist design, advanced product filtering, shopping cart, mock checkout, and user account management.",
+  "features": [
+    "Homepage with hero banner and trending products",
+    "Advanced product search and filtering",
+    "Product detail pages with image gallery and tabs",
+    "Slide-out mini-cart and checkout flow",
+    "Mock payment gateway with test card support",
+    "User login and order history dashboard",
+    "Inventory badges (New Arrival, Best Seller, Low Stock)",
+    "Mobile-first responsive design"
+  ],
+  "category": "e-commerce",
+  "tags": [
+    "electronics",
+    "e-commerce",
+    "store",
+    "shopping",
+    "minimalist",
+    "modern"
+  ],
+  "last_updated": "2026-04-10T15:05:18.253Z"
+}

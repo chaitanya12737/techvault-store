@@ -1,0 +1,211 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-display: "General Sans";
+    --font-body: "DM Sans";
+    --font-mono: "Geist Mono";
+    --radius: 0.625rem;
+
+    --background: 0.11 0 0;
+    --foreground: 0.98 0 0;
+    --card: 0.16 0 0;
+    --card-foreground: 0.98 0 0;
+    --popover: 0.14 0 0;
+    --popover-foreground: 0.98 0 0;
+
+    --primary: 0.52 0.22 260;
+    --primary-foreground: 0.98 0 0;
+
+    --secondary: 0.2 0 0;
+    --secondary-foreground: 0.95 0 0;
+    --muted: 0.22 0 0;
+    --muted-foreground: 0.6 0 0;
+
+    --accent: 0.52 0.22 260;
+    --accent-foreground: 0.98 0 0;
+
+    --destructive: 0.65 0.19 22;
+    --destructive-foreground: 0.98 0 0;
+
+    --border: 0.22 0 0;
+    --input: 0.2 0 0;
+    --ring: 0.52 0.22 260;
+
+    --chart-1: 0.6 0.15 190;
+    --chart-2: 0.7 0.18 80;
+    --chart-3: 0.62 0.18 45;
+    --chart-4: 0.55 0.2 120;
+    --chart-5: 0.48 0.18 280;
+
+    --sidebar: 0.14 0 0;
+    --sidebar-foreground: 0.98 0 0;
+    --sidebar-primary: 0.52 0.22 260;
+    --sidebar-primary-foreground: 0.98 0 0;
+    --sidebar-accent: 0.22 0 0;
+    --sidebar-accent-foreground: 0.9 0 0;
+    --sidebar-border: 0.22 0 0;
+    --sidebar-ring: 0.52 0.22 260;
+
+    --badge-new: 0.6 0.15 190;
+    --badge-bestseller: 0.7 0.18 80;
+    --badge-low: 0.62 0.18 45;
+
+    --success: 0.65 0.15 145;
+    --success-foreground: 0.11 0 0;
+  }
+
+  .dark {
+    --background: 0.11 0 0;
+    --foreground: 0.98 0 0;
+    --card: 0.16 0 0;
+    --card-foreground: 0.98 0 0;
+    --popover: 0.14 0 0;
+    --popover-foreground: 0.98 0 0;
+
+    --primary: 0.52 0.22 260;
+    --primary-foreground: 0.98 0 0;
+
+    --secondary: 0.2 0 0;
+    --secondary-foreground: 0.95 0 0;
+    --muted: 0.22 0 0;
+    --muted-foreground: 0.6 0 0;
+
+    --accent: 0.52 0.22 260;
+    --accent-foreground: 0.98 0 0;
+
+    --destructive: 0.65 0.19 22;
+    --destructive-foreground: 0.98 0 0;
+
+    --border: 0.22 0 0;
+    --input: 0.2 0 0;
+    --ring: 0.52 0.22 260;
+
+    --chart-1: 0.6 0.15 190;
+    --chart-2: 0.7 0.18 80;
+    --chart-3: 0.62 0.18 45;
+    --chart-4: 0.55 0.2 120;
+    --chart-5: 0.48 0.18 280;
+
+    --sidebar: 0.14 0 0;
+    --sidebar-foreground: 0.98 0 0;
+    --sidebar-primary: 0.52 0.22 260;
+    --sidebar-primary-foreground: 0.98 0 0;
+    --sidebar-accent: 0.22 0 0;
+    --sidebar-accent-foreground: 0.9 0 0;
+    --sidebar-border: 0.22 0 0;
+    --sidebar-ring: 0.52 0.22 260;
+
+    --badge-new: 0.6 0.15 190;
+    --badge-bestseller: 0.7 0.18 80;
+    --badge-low: 0.62 0.18 45;
+
+    --success: 0.65 0.15 145;
+    --success-foreground: 0.11 0 0;
+  }
+
+  * {
+    @apply border-border;
+  }
+  html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+}
+
+@layer utilities {
+  .transition-smooth {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .transition-colors-fast {
+    transition: color 0.15s ease, background-color 0.15s ease, border-color
+      0.15s ease;
+  }
+
+  .badge-new {
+    background-color: oklch(var(--badge-new) / 0.15);
+    color: oklch(var(--badge-new));
+    border: 1px solid oklch(var(--badge-new) / 0.3);
+  }
+
+  .badge-bestseller {
+    background-color: oklch(var(--badge-bestseller) / 0.15);
+    color: oklch(var(--badge-bestseller));
+    border: 1px solid oklch(var(--badge-bestseller) / 0.3);
+  }
+
+  .badge-low {
+    background-color: oklch(var(--badge-low) / 0.15);
+    color: oklch(var(--badge-low));
+    border: 1px solid oklch(var(--badge-low) / 0.3);
+  }
+
+  .text-gradient-blue {
+    background: linear-gradient(
+      135deg,
+      oklch(0.52 0.22 260),
+      oklch(0.68 0.2 230)
+    );
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .border-gradient {
+    border-image: linear-gradient(
+        135deg,
+        oklch(0.52 0.22 260 / 0.4),
+        transparent
+      )
+      1;
+  }
+
+  .text-success {
+    color: oklch(var(--success));
+  }
+
+  .bg-success {
+    background-color: oklch(var(--success));
+  }
+
+  .scrollbar-thin {
+    scrollbar-color: oklch(0.3 0 0) transparent;
+  }
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 4px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background-color: oklch(0.3 0 0);
+    border-radius: 2px;
+  }
+}
+
+@font-face {
+  font-family: "General Sans";
+  src: url("/assets/fonts/GeneralSans.woff2") format("woff2");
+  font-weight: 300 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "DM Sans";
+  src: url("/assets/fonts/DMSans.woff2") format("woff2");
+  font-weight: 300 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Geist Mono";
+  src: url("/assets/fonts/GeistMono.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}

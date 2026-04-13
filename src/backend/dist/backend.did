@@ -1,0 +1,141 @@
+type UserRole = 
+ variant {
+   admin;
+   guest;
+   user;
+ };
+type UserProfile = 
+ record {
+   displayName: text;
+   email: text;
+   savedAddresses: vec Address;
+ };
+type Timestamp = int;
+type Specification = 
+ record {
+   key: text;
+   value: text;
+ };
+type SortOrder = 
+ variant {
+   Newest;
+   PriceAsc;
+   PriceDesc;
+   Rating;
+ };
+type SearchFilter = 
+ record {
+   category: opt text;
+   maxPrice: opt float64;
+   minPrice: opt float64;
+   minRating: opt float64;
+   searchTerm: opt text;
+   sortBy: opt SortOrder;
+ };
+type Review = 
+ record {
+   comment: text;
+   date: Timestamp;
+   productId: ProductId;
+   rating: nat;
+   reviewerName: text;
+ };
+type Rating = 
+ record {
+   average: float64;
+   count: nat;
+ };
+type ProductId = nat;
+type Product = 
+ record {
+   category: text;
+   createdAt: Timestamp;
+   description: text;
+   id: ProductId;
+   images: vec text;
+   inStock: bool;
+   inventoryBadge: opt InventoryBadge;
+   price: float64;
+   rating: Rating;
+   specifications: vec Specification;
+   title: text;
+ };
+type PaymentStatus = 
+ variant {
+   Paid;
+   Pending;
+ };
+type OrderStatus = 
+ variant {
+   Delivered;
+   Processing;
+   Shipped;
+ };
+type OrderItem = 
+ record {
+   productId: ProductId;
+   quantity: nat;
+   snapshotPrice: float64;
+   title: text;
+ };
+type OrderId = nat;
+type Order = 
+ record {
+   billingAddress: Address;
+   createdAt: Timestamp;
+   estimatedDelivery: Timestamp;
+   id: OrderId;
+   items: vec OrderItem;
+   orderStatus: OrderStatus;
+   owner: principal;
+   paymentStatus: PaymentStatus;
+   shippingAddress: Address;
+   totalAmount: float64;
+ };
+type InventoryBadge = 
+ variant {
+   BestSeller;
+   LowStock;
+   NewArrival;
+ };
+type CartItem = 
+ record {
+   productId: ProductId;
+   quantity: nat;
+ };
+type Cart = record {items: vec CartItem;};
+type Address = 
+ record {
+   city: text;
+   country: text;
+   fullName: text;
+   postalCode: text;
+   state: text;
+   street: text;
+ };
+service : {
+  _initializeAccessControl: () -> ();
+  addShippingAddress: (address: Address) -> ();
+  addToCart: (productId: ProductId, quantity: nat) -> ();
+  assignCallerUserRole: (user: principal, role: UserRole) -> ();
+  clearMyCart: () -> ();
+  getCallerUserProfile: () -> (opt UserProfile) query;
+  getCallerUserRole: () -> (UserRole) query;
+  getMyCart: () -> (Cart) query;
+  getOrder: (orderId: OrderId) -> (opt Order) query;
+  getProduct: (id: ProductId) -> (opt Product) query;
+  getProductReviews: (productId: ProductId) -> (vec Review) query;
+  getUserProfile: (user: principal) -> (opt UserProfile) query;
+  isCallerAdmin: () -> (bool) query;
+  listMyOrders: () -> (vec Order) query;
+  listProductCategories: () -> (vec text) query;
+  listProducts: () -> (vec Product) query;
+  placeOrder: (billingAddress: Address, shippingAddress: Address) ->
+   (OrderId);
+  removeFromCart: (productId: ProductId) -> ();
+  removeShippingAddress: (index: nat) -> ();
+  saveCallerUserProfile: (profile: UserProfile) -> ();
+  searchProducts: (filter: SearchFilter) -> (vec Product) query;
+  simulatePayment: (orderId: OrderId) -> ();
+  updateCartQuantity: (productId: ProductId, quantity: nat) -> ();
+}
